@@ -27,3 +27,13 @@ htmlcov/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Raw synthetic dataset — pending privacy review
+evaluation/data/creator_email_eval_suite.jsonl
+
+# Local evaluation outputs — pending review
+evaluation/results/
+
+evaluation/data/normalized_dataset.jsonl
+
+evaluation/data/cleaned_dataset.jsonl

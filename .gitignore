@@ -37,3 +37,24 @@ evaluation/results/
 evaluation/data/normalized_dataset.jsonl
 
 evaluation/data/cleaned_dataset.jsonl
+
+evaluation/data/supplemental_dataset.jsonl
+evaluation/data/combined_dataset.jsonl
+
+evaluation/data/corrected_dataset.jsonl
+
+evaluation/data/approved_dataset.jsonl
+
+evaluation/data/deal_benchmark.jsonl
+
+ai_engine_baseline.py
+
+ai_engine_refined.py
+
+
+
+# Local review and unfinished correction workflow
+evaluation/human_review.json
+evaluation/corrections.json
+evaluation/apply_corrections.py
+arena/*.tmp

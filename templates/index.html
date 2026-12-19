@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="AI-powered brand email intelligence
+          for talent managers.">
+
+    <title>Creator Intelligence</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="{{ url_for('static', filename='script.js') }}" defer>
+    </script>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">CI</div>
+
+            <div>
+                <h1>Creator Intelligence</h1>
+                <p>AI-powered talent management</p>
+            </div>
+        </div>
+
+        <span class="event-label">OVO HACK 48</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">
+                INTELLIGENT EMAIL ASSISTANT
+            </span>
+
+            <h2>Turn brand emails into opportunities.</h2>
+
+            <p>
+                Analyze incoming emails, extract deal terms,
+                identify risks and draft professional replies
+                in seconds.
+            </p>
+        </section>
+
+        <div class="dashboard">
+
+            <div class="left-column">
+
+                <!-- Email input panel -->
+                <section class="panel input-panel">
+
+                    <div class="panel-heading">
+                        <h3>Incoming email</h3>
+                        <p>Paste a brand email to get started.</p>
+                    </div>
+
+                    <form id="email-form">
+
+                        <div class="secondary-actions">
+
+                            <select id="sample-select" aria-label="Choose a sample email">
+                                <option value="brand_deal">
+                                    Paid collaboration
+                                </option>
+                                <option value="incomplete">
+                                    Incomplete offer
+                                </option>
+                                <option value="negotiation">
+                                    Negotiation
+                                </option>
+                                <option value="follow_up">
+                                    Follow-up
+                                </option>
+                                <option value="spam">
+                                    Promotional spam
+                                </option>
+                                <option value="suspected_scam">
+                                    Suspected scam
+                                </option>
+                                <option value="prompt_injection">
+                                    Prompt injection
+                                </option>
+                            </select>
+
+                            <button id="sample-button" class="button secondary-button" type="button">
+                                Load sample
+                            </button>
+
+                            <button id="clear-button" class="button secondary-button" type="button">
+                                Clear
+                            </button>
+
+                        </div>
+
+                        <label for="subject">Subject</label>
+                        <input id="subject" type="text" maxlength="500" placeholder="Email subject">
+
+                        <label for="sender">Sender</label>
+                        <input id="sender" type="text" maxlength="300" placeholder="Brand or contact name">
+
+                        <label for="body">Email body *</label>
+                        <textarea id="body" rows="12" maxlength="20000" required
+                            placeholder="Paste the incoming email here...">
+                    </textarea>
+
+                        <div class="input-meta">
+                            <span>Use synthetic or public data only.</span>
+                            <span id="character-count">0 / 20000</span>
+                        </div>
+
+                        <button id="analyze-button" class="button primary-button" type="submit">
+                            Analyze email
+                        </button>
+
+                        
+
+                    </form>
+
+                    <div id="error-message" class="error-message" role="alert" hidden>
+                    </div>
+
+                </section>
+
+                <!-- Analysis panel -->
+                <!-- Suggested reply panel -->
+                <section id="reply-panel" class="panel reply-panel" hidden>
+
+                    <div class="reply-heading">
+                        <div>
+                            <h3>Suggested reply</h3>
+                            <p>Review and edit before sending.</p>
+                        </div>
+
+                        <button id="copy-button" class="button secondary-button" type="button">
+                            Copy draft
+                        </button>
+                    </div>
+
+                    <div id="reply-content">
+
+                        <label for="reply-subject">Subject</label>
+                        <input id="reply-subject" type="text">
+
+                        <label for="reply-body">Reply draft</label>
+                        <textarea id="reply-body" rows="9"></textarea>
+
+                    </div>
+
+                    <div id="reply-suppressed" class="suppressed-message" hidden>
+
+                        No reply has been generated for this email.
+
+                    </div>
+
+                    <p id="copy-status" role="status" aria-live="polite"></p>
+
+                    <div class="review-notice">
+                        AI-generated content requires human review.
+                        Creator Intelligence never sends emails
+                        automatically.
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Analysis panel -->
+            <section class="panel analysis-panel" aria-labelledby="analysis-heading">
+
+                <div class="panel-heading">
+                    <h3 id="analysis-heading">AI analysis</h3>
+                    <p>Structured intelligence for faster decisions.</p>
+                </div>
+
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">CI</div>
+                    <h3>Ready to analyze</h3>
+                    <p>
+                        Enter an email or load a sample
+                        to discover deal details, risks
+                        and recommended actions.
+                    </p>
+                </div>
+
+                <div id="loading-state" class="loading-state" role="status" hidden>
+
+                    <div class="spinner"></div>
+                    <h3>Analyzing email...</h3>
+                    <p>
+                        Extracting deal terms and assessing risks.
+                    </p>
+                </div>
+
+                <div id="analysis-results" aria-live="polite" hidden>
+
+                    <div class="result-meta">
+                        <span id="classification" class="badge"></span>
+
+                        <span id="priority" class="badge"></span>
+
+                        <span id="processing-time" class="processing-time"></span>
+                    </div>
+
+                    <div class="summary-box">
+                        <h4>Summary</h4>
+                        <p id="summary"></p>
+                    </div>
+
+                    <div class="compensation-card">
+                        <span>Proposed compensation</span>
+                        <strong id="compensation"></strong>
+                        <span id="compensation-type"></span>
+                    </div>
+
+                    <h4 class="section-title">Deal details</h4>
+
+                    <dl id="deal-details" class="details-grid">
+                    </dl>
+
+                    <div class="risk-box" id="risk-box">
+                        <h4>Risk assessment</h4>
+
+                        <span id="risk-level" class="badge"></span>
+
+                        <ul id="risk-indicators"></ul>
+                    </div>
+
+                    <div class="missing-box" id="missing-box">
+
+                        <h4>Missing information</h4>
+                        <ul id="missing-fields"></ul>
+
+                    </div>
+
+                    <div class="action-box">
+                        <h4>Recommended action</h4>
+                        <p id="recommended-action"></p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+    </main>
+
+    <footer>
+        <p>
+            Creator Intelligence &middot;
+            Powered by Gemini &middot;
+            Built for OVO HACK 48
+        </p>
+        <p>Human decisions. AI-assisted intelligence.</p>
+    </footer>
+
+</body>
+
+</html>

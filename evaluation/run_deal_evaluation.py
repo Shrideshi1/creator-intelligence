@@ -13,7 +13,7 @@ from ai_engine import analyze_email
 
 BASE_DIR = Path(__file__).resolve().parent
 
-DATASET_FILE = BASE_DIR / "data" / "deal_benchmark.jsonl"
+DATASET_FILE = BASE_DIR / "public" / "deal_benchmark.jsonl"
 RESULTS_FILE = BASE_DIR / "results" / "deal_predictions.jsonl"
 METRICS_FILE = BASE_DIR / "results" / "deal_metrics.json"
 

@@ -58,3 +58,6 @@ evaluation/human_review.json
 evaluation/corrections.json
 evaluation/apply_corrections.py
 arena/*.tmp
+
+# Local benchmark identity mapping
+evaluation/anonymize_benchmark.py
